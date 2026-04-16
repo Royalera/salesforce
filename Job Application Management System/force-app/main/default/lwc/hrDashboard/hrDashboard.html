@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="HR Dashboard - Applications">
+        <template if:true={applications}>
+            <lightning-datatable key-field="Id" data={applications} columns={columns}></lightning-datatable>
+        </template>
+        <template if:false={applications}>
+            <p class="slds-p-around_medium">No applications found.</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Enroll in Course">
+    <div class="slds-p-around_medium">
+        <lightning-input label="Student Name" value={studentName} onchange={handleNameChange}></lightning-input>
+        <lightning-input label="Email" type="email" value={email} onchange={handleEmailChange}></lightning-input>
+        <lightning-input label="Phone" type="tel" value={phone} onchange={handlePhoneChange}></lightning-input>
+        <lightning-input label="Age" type="number" value={age} onchange={handleAgeChange}></lightning-input>
+        <lightning-input label="City" value={city} onchange={handleCityChange}></lightning-input>
+        <lightning-button label="Enroll" onclick={handleSubmit} class="slds-m-top_small"></lightning-button>
+    </div>
+</lightning-card>
+
+
+</template>

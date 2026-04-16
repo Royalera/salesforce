@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Available Jobs">
+        <template if:true={jobs}>
+            <template for:each={jobs} for:item="job">
+                <div key={job.Id} class="slds-box slds-m-around_small">
+                    <p><b>{job.Title__c}</b> — {job.Department__c} ({job.Location__c})</p>
+
+                    <!-- ✅ APPLY BUTTON -->
+                    <lightning-button 
+                        label="Apply"
+                        data-id={job.Id}
+                        variant="brand"
+                        class="slds-m-top_small"
+                        onclick={handleApply}>
+                    </lightning-button>
+                </div>
+            </template>
+        </template>
+
+        <template if:false={jobs}>
+            <p class="slds-p-around_medium">No open jobs available.</p>
+        </template>
+    </lightning-card>
+</template>

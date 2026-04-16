@@ -1,0 +1,6 @@
+<template>
+    <c-course-list onenrollclick={handleEnroll}></c-course-list>
+    <template if:true={showForm}>
+        <c-enrollment-form course-id={selectedCourse}></c-enrollment-form>
+    </template>
+</template>

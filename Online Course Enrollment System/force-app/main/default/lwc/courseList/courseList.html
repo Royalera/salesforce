@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Available Courses" icon-name="custom:custom63">
+        <template if:true={courses}>
+            <lightning-datatable 
+                key-field="Id"
+                data={courses}
+                columns={columns}
+                onrowaction={handleEnroll}>
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>

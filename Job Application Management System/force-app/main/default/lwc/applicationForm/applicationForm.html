@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Apply for Job">
+        <div class="slds-p-around_medium">
+
+            <!-- Candidate Info -->
+            <lightning-input
+                label="Full Name"
+                name="name"
+                value={name}
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input
+                label="Email"
+                name="email"
+                type="email"
+                value={email}
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input
+                label="Phone"
+                name="phone"
+                type="tel"
+                value={phone}
+                onchange={handleChange}>
+            </lightning-input>
+
+            <!-- File Upload ABOVE Submit -->
+            <div class="slds-m-top_medium">
+                <lightning-file-upload
+                    label="Upload Resume"
+                    name="resumeUpload"
+                    accept=".pdf,.png,.jpg,.jpeg"
+                    record-id={recordId}
+                    onuploadfinished={handleUploadFinished}>
+                </lightning-file-upload>
+            </div>
+
+            <!-- ✅ Show Uploaded Files -->
+            <template if:true={uploadedFiles}>
+                <ul class="slds-m-top_small">
+                    <template for:each={uploadedFiles} for:item="file">
+                        <li key={file.documentId}>
+                            <lightning-icon icon-name="doctype:attachment" size="x-small"></lightning-icon>
+                            <a href={file.downloadUrl} target="_blank" class="slds-m-left_x-small">{file.name}</a>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <!-- Submit Button -->
+            <lightning-button
+                class="slds-m-top_medium"
+                label="Submit Application"
+                variant="brand"
+                onclick={handleSubmit}>
+            </lightning-button>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Job Application Portal">
+        <template if:false={showForm}>
+            <c-job-listing onapply={handleApply}></c-job-listing>
+        </template>
+
+        <template if:true={showForm}>
+            <lightning-button
+                label="← Back to Job List"
+                onclick={handleBack}
+                class="slds-m-bottom_small">
+            </lightning-button>
+
+            <c-application-form job-id={selectedJobId}></c-application-form>
+        </template>
+    </lightning-card>
+</template>
